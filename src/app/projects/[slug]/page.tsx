@@ -17,7 +17,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
       <p className="mt-2 text-lg" style={{ color: "var(--accent)" }}>{p.tagline}</p>
       <p className="mt-2 text-sm" style={{ color: "var(--muted)" }}>{p.team}</p>
       <div className="mt-4 flex flex-wrap gap-2">{p.stack.map((s) => <span key={s} className="chip">{s}</span>)}</div>
-      {p.githubUrl && <p className="mt-4"><a className="btn-ghost" href={p.githubUrl} target="_blank" rel="noreferrer">View on GitHub</a></p>}
+      {(p.githubUrl || p.liveUrl) && <p className="mt-4 flex flex-wrap gap-3">{p.githubUrl && <a className="btn-ghost" href={p.githubUrl} target="_blank" rel="noreferrer">View on GitHub</a>}{p.liveUrl && <a className="btn-ghost" href={p.liveUrl} target="_blank" rel="noreferrer">Live demo</a>}</p>}
 
       <h2 className="section-title mt-10">Simple view</h2>
       <p className="mt-3 leading-relaxed" style={{ color: "var(--muted)" }}>{p.simpleSummary}</p>

@@ -100,6 +100,7 @@ export default function Home() {
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link className="btn" href={`/projects/${p.slug}`}>Case study</Link>
                 {p.githubUrl && <a className="btn-ghost" href={p.githubUrl} target="_blank" rel="noreferrer">GitHub</a>}
+                {p.liveUrl && <a className="btn-ghost" href={p.liveUrl} target="_blank" rel="noreferrer">Live demo</a>}
               </div>
             </article>
           ))}

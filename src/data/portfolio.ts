@@ -120,6 +120,7 @@ export type Project = {
   team: string;
   stack: string[];
   githubUrl: string;
+  liveUrl?: string;
   simpleSummary: string;
   problem: string;
   objectives: string[];
@@ -134,6 +135,45 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "replaylens-ai",
+    title: "ReplayLens AI",
+    tagline: "A black-box recorder for AI agents.",
+    category: "AI Agents · LLM Evaluation",
+    status: "in-development",
+    team: "Solo project",
+    stack: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "SQLite"],
+    githubUrl: "https://github.com/shivvdev08-analyst/replaylens_ai",
+    liveUrl: "https://replaylens-ai.vercel.app",
+    simpleSummary:
+      "ReplayLens records what an AI agent did — its steps, tool calls and evidence — then checks the agent's claims against that evidence. Unsupported claims get flagged, and failures can be turned into regression tests so the same mistake is caught next time.",
+    problem:
+      "AI agents can sound confident while saying things their own evidence does not support, and when they fail there is often no clear record of what happened. ReplayLens makes agent runs replayable and checkable.",
+    objectives: [
+      "Record agent traces: steps, prompts, tool calls, evidence, latency and cost",
+      "Check agent claims against the recorded evidence and flag unsupported ones",
+      "Turn failures into regression tests",
+      "Search, filter and compare traces to debug agent behaviour",
+    ],
+    implementation:
+      "A Next.js/TypeScript frontend with a FastAPI backend. Traces are stored, searched and replayed; a judge checks claims against evidence (live LLM judge verified, with a clearly labelled rule-based fallback), and flagged failures can become regression tests.",
+    architecture:
+      "Frontend (Next.js, TypeScript) talks to a FastAPI API; traces and judgements are stored in PostgreSQL/SQLite. Claim audits recompute what can be recomputed instead of trusting the agent or the judge.",
+    challenges:
+      "Judging claims fairly: the judge itself can be wrong, so ReplayLens grounds checks in recorded evidence and recomputation wherever possible.",
+    results:
+      "Working product under active development, with a live demo and public code. No live customers yet — I present it honestly as a built, tested system, not a deployed business.",
+    limitations:
+      "Still in development; the live demo is a showcase, not a production service with customers.",
+    future: "Deeper trace comparison, more claim audits, and production hardening.",
+    contribution: "Independent flagship project — design, architecture and development are mine.",
+    featureStatus: [
+      { feature: "Trace recording, search and replay", state: "Implemented" },
+      { feature: "Claim checking against evidence, unsupported-claim flags", state: "Implemented" },
+      { feature: "Failures turned into regression tests", state: "Implemented" },
+      { feature: "Live demo + public GitHub code", state: "Implemented" },
+    ],
+  },
   {
     slug: "astra",
     title: "ASTRA",
