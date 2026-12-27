@@ -26,7 +26,7 @@ jobs:
           base64 -d assets/resume.pdf.b64 > public/Shivam-Vinod-Chaudhari-Resume.pdf
       - name: Drop server-only routes for static backup
         run: rm -rf src/app/api src/app/admin
-      - run: npm ci
+      - run: npm install
       - run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /shivam-vinod-chaudhari-portfolio
