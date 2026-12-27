@@ -1,0 +1,45 @@
+name: Deploy portfolio backup to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Restore photo and resume (stored as base64 text)
+        run: |
+          mkdir -p public
+          base64 -d assets/photo.jpg.b64 > public/photo.jpg
+          base64 -d assets/resume.pdf.b64 > public/Shivam-Vinod-Chaudhari-Resume.pdf
+      - name: Drop server-only routes for static backup
+        run: rm -rf src/app/api src/app/admin
+      - run: npm ci
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /shivam-vinod-chaudhari-portfolio
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
