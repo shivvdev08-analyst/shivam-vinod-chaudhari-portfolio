@@ -18,7 +18,7 @@ export default function Photo() {
     );
   }
   return (
-    <Image src="/photo.jpg" alt="Portrait of Shivam Vinod Chaudhari" width={320} height={320}
+    <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/photo.jpg`} alt="Portrait of Shivam Vinod Chaudhari" width={320} height={320}
       className="h-64 w-64 rounded-full object-cover sm:h-80 sm:w-80" priority
       onError={() => setMissing(true)} />
   );

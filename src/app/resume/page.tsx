@@ -10,7 +10,7 @@ export default function Resume() {
         across this site.
       </p>
       <p className="mt-6">
-        <a className="btn" href="/Shivam-Vinod-Chaudhari-Resume.pdf" download>
+        <a className="btn" href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/Shivam-Vinod-Chaudhari-Resume.pdf`} download>
           ⬇ Download Resume (PDF)
         </a>
       </p>
